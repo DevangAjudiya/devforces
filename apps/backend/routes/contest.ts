@@ -1,35 +1,35 @@
 import { Router } from "express";
 
-const router = Router();
+const contestRouter = Router();
 
-router.get("/active",(req,res)=>{
+contestRouter.get("/active",(req,res)=>{
     const {offset,page}= req.query;
 
 })
 
-router.get("/finished",(req,res)=>{
+contestRouter.get("/finished",(req,res)=>{
     const {offset,page}= req.query;
     
 })
 
-router.get("/:contestId",(req,res)=>{
+contestRouter.get("/:contestId",(req,res)=>{
     const contestId = req.params.contestId
     
 })
 
-router.get("/:contestId/challengedId",(req,res)=>{
+contestRouter.get("/:contestId/challengedId",(req,res)=>{
     const contestId = req.params.contestId
     
 })
 
-router.get("/leaderboard/:contestId",(req,res)=>{
+contestRouter.get("/leaderboard/:contestId",(req,res)=>{
     const contestId = req.params.contestId
     
 })
 
-router.post("/submit/:challengeId",(req,res)=>{
-    
+contestRouter.post("/submit/:challengeId",(req,res)=>{
+
 })
 
 
-export default router
+export default contestRouter

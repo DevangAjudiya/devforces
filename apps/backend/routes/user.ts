@@ -1,14 +1,14 @@
 import { Router } from "express";
 
-const router = Router();
+const userRouter = Router();
 
 
-router.post("/signup",(req,res)=>{
+userRouter.post("/signup",(req,res)=>{
 
 })
 
-router.post("/signup",(req,res)=>{
+userRouter.post("/signup",(req,res)=>{
     
 })
 
-export default router
+export default userRouter

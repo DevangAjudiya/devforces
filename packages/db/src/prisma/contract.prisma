@@ -1,0 +1,67 @@
+// use prisma-8
+
+capabilities {
+  +postgres18
+  +postgresDriver
+}
+
+model User {
+  id  String  @id   @onCreate(uuid())
+  email String  @unique
+  password String
+  role Role
+  Leaderboard Leaderboard[]
+}
+enum Role {
+  User
+  Admin
+}
+
+model Contest{
+  id  String  @id   @onCreate(uuid())
+  title String
+  startTime DateTime
+  ContestToChallengeMapping  ContestToChallengeMapping[]
+  Leaderboard Leaderboard[]
+}
+
+model ContestToChallengeMapping{
+  id String @id @onCreate(uuid())
+  ContestId String
+  ChallangeId String
+  index Int
+  Submission Submission[]
+  Contest Contest @relation(fields: [ContestId], references: [id])
+  Challange Challange @relation(fields: [ChallangeId],references:[id])
+  @@unique([ContestId,ChallangeId])
+}
+
+
+model Challange {
+  id  String  @id   @onCreate(uuid())
+  title String
+  notionDocId String
+  maxPoints Int
+  ContestToChallengeMapping ContestToChallengeMapping[]
+}
+
+
+
+model Submission {
+  id  String  @id   @onCreate(uuid())
+  ContestToChallengeMappingId String
+  points Int
+  ContestToChallengeMapping ContestToChallengeMapping
+  @relation(fields: [ContestToChallengeMappingId], references: [id])
+  createAt DateTime @default(now())
+}
+
+model Leaderboard {
+  id String @id @onCreate(uuid())
+  ContestId String
+  userId String
+  rank Int
+  Contest Contest @relation(fields: [ContestId],references: [id])
+  user User @relation(fields: [userId] , references: [id])
+  @@unique([ContestId,rank])
+}
