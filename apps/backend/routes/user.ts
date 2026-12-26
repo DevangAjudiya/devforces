@@ -1,5 +1,5 @@
 import { Router } from "express";
-
+import {db} from "db/client"
 const userRouter = Router();
 
 

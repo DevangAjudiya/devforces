@@ -11,6 +11,7 @@ model User {
   password String
   role Role
   Leaderboard Leaderboard[]
+  Submission Submission[]
 }
 enum Role {
   User
@@ -51,6 +52,8 @@ model Submission {
   id  String  @id   @onCreate(uuid())
   ContestToChallengeMappingId String
   points Int
+  userId String
+  User   User @relation(fields: [userId], references: [id])
   ContestToChallengeMapping ContestToChallengeMapping
   @relation(fields: [ContestToChallengeMappingId], references: [id])
   createAt DateTime @default(now())
@@ -64,4 +67,5 @@ model Leaderboard {
   Contest Contest @relation(fields: [ContestId],references: [id])
   user User @relation(fields: [userId] , references: [id])
   @@unique([ContestId,rank])
+  @@unique([ContestId, userId])
 }

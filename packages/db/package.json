@@ -10,6 +10,9 @@
   "peerDependencies": {
     "typescript": "^5"
   },
+  "exports": {
+    "./client" : "./src/prisma/db.ts"
+  },
   "dependencies": {
     "@prisma/client": "^7.10.1",
     "@prisma/orm-family-sql": "8.0.1",
