@@ -12,6 +12,10 @@
       "model": "Contest",
       "namespace": "public"
     },
+    "ContestSubmission": {
+      "model": "ContestSubmission",
+      "namespace": "public"
+    },
     "ContestToChallengeMapping": {
       "model": "ContestToChallengeMapping",
       "namespace": "public"
@@ -94,6 +98,21 @@
                   "model": "ContestToChallengeMapping",
                   "namespace": "public"
                 }
+              },
+              "Submission": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "ChallangeId"
+                  ]
+                },
+                "to": {
+                  "model": "Submission",
+                  "namespace": "public"
+                }
               }
             },
             "storage": {
@@ -117,6 +136,16 @@
           },
           "Contest": {
             "fields": {
+              "endTime": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
               "id": {
                 "nullable": false,
                 "type": {
@@ -176,6 +205,9 @@
             },
             "storage": {
               "fields": {
+                "endTime": {
+                  "column": "endTime"
+                },
                 "id": {
                   "column": "id"
                 },
@@ -188,6 +220,113 @@
               },
               "namespaceId": "public",
               "table": "Contest"
+            }
+          },
+          "ContestSubmission": {
+            "fields": {
+              "ContestToChallengeMappingId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "createAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "points": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "submission": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "userId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "ContestToChallengeMapping": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "ContestToChallengeMappingId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "ContestToChallengeMapping",
+                  "namespace": "public"
+                }
+              },
+              "User": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "userId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "User",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "ContestToChallengeMappingId": {
+                  "column": "ContestToChallengeMappingId"
+                },
+                "createAt": {
+                  "column": "createAt"
+                },
+                "id": {
+                  "column": "id"
+                },
+                "points": {
+                  "column": "points"
+                },
+                "submission": {
+                  "column": "submission"
+                },
+                "userId": {
+                  "column": "userId"
+                }
+              },
+              "namespaceId": "public",
+              "table": "ContestSubmission"
             }
           },
           "ContestToChallengeMapping": {
@@ -254,7 +393,7 @@
                   "namespace": "public"
                 }
               },
-              "Submission": {
+              "ContestSubmission": {
                 "cardinality": "1:N",
                 "on": {
                   "localFields": [
@@ -265,7 +404,7 @@
                   ]
                 },
                 "to": {
-                  "model": "Submission",
+                  "model": "ContestSubmission",
                   "namespace": "public"
                 }
               }
@@ -375,7 +514,7 @@
           },
           "Submission": {
             "fields": {
-              "ContestToChallengeMappingId": {
+              "ChallangeId": {
                 "nullable": false,
                 "type": {
                   "codecId": "pg/text@1",
@@ -406,6 +545,13 @@
                   "kind": "scalar"
                 }
               },
+              "submission": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
               "userId": {
                 "nullable": false,
                 "type": {
@@ -415,19 +561,19 @@
               }
             },
             "relations": {
-              "ContestToChallengeMapping": {
+              "Challange": {
                 "cardinality": "N:1",
                 "nullable": false,
                 "on": {
                   "localFields": [
-                    "ContestToChallengeMappingId"
+                    "ChallangeId"
                   ],
                   "targetFields": [
                     "id"
                   ]
                 },
                 "to": {
-                  "model": "ContestToChallengeMapping",
+                  "model": "Challange",
                   "namespace": "public"
                 }
               },
@@ -450,8 +596,8 @@
             },
             "storage": {
               "fields": {
-                "ContestToChallengeMappingId": {
-                  "column": "ContestToChallengeMappingId"
+                "ChallangeId": {
+                  "column": "ChallangeId"
                 },
                 "createAt": {
                   "column": "createAt"
@@ -461,6 +607,9 @@
                 },
                 "points": {
                   "column": "points"
+                },
+                "submission": {
+                  "column": "submission"
                 },
                 "userId": {
                   "column": "userId"
@@ -486,13 +635,6 @@
                   "kind": "scalar"
                 }
               },
-              "password": {
-                "nullable": false,
-                "type": {
-                  "codecId": "pg/text@1",
-                  "kind": "scalar"
-                }
-              },
               "role": {
                 "nullable": false,
                 "type": {
@@ -508,6 +650,21 @@
               }
             },
             "relations": {
+              "ContestSubmission": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "userId"
+                  ]
+                },
+                "to": {
+                  "model": "ContestSubmission",
+                  "namespace": "public"
+                }
+              },
               "Leaderboard": {
                 "cardinality": "1:N",
                 "on": {
@@ -546,9 +703,6 @@
                 },
                 "id": {
                   "column": "id"
-                },
-                "password": {
-                  "column": "password"
                 },
                 "role": {
                   "column": "role"
@@ -601,6 +755,14 @@
             },
             "Contest": {
               "columns": {
+                "endTime": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
                 "id": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
@@ -622,6 +784,111 @@
               },
               "foreignKeys": [],
               "indexes": [],
+              "primaryKey": {
+                "columns": [
+                  "id"
+                ]
+              },
+              "uniques": []
+            },
+            "ContestSubmission": {
+              "columns": {
+                "ContestToChallengeMappingId": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "createAt": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "id": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "points": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                },
+                "submission": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "userId": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "name": "ContestSubmission_ContestToChallengeMappingId_idx_9fd7ddaa"
+                  },
+                  "source": {
+                    "columns": [
+                      "ContestToChallengeMappingId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "ContestSubmission"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "ContestToChallengeMapping"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "ContestSubmission_userId_idx_a489d58a"
+                  },
+                  "source": {
+                    "columns": [
+                      "userId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "ContestSubmission"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "User"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": [
+                    "ContestToChallengeMappingId"
+                  ],
+                  "name": "ContestSubmission_ContestToChallengeMappingId_idx_9fd7ddaa",
+                  "prefix": "ContestSubmission_ContestToChallengeMappingId_idx",
+                  "unique": false
+                },
+                {
+                  "columns": [
+                    "userId"
+                  ],
+                  "name": "ContestSubmission_userId_idx_a489d58a",
+                  "prefix": "ContestSubmission_userId_idx",
+                  "unique": false
+                }
+              ],
               "primaryKey": {
                 "columns": [
                   "id"
@@ -827,7 +1094,7 @@
             },
             "Submission": {
               "columns": {
-                "ContestToChallengeMappingId": {
+                "ChallangeId": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
                   "nullable": false
@@ -854,6 +1121,11 @@
                   "dataType": "pg/int4",
                   "nullable": false
                 },
+                "submission": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
                 "userId": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
@@ -863,11 +1135,11 @@
               "foreignKeys": [
                 {
                   "index": {
-                    "name": "Submission_ContestToChallengeMappingId_idx_9fd7ddaa"
+                    "name": "Submission_ChallangeId_idx_9e86281d"
                   },
                   "source": {
                     "columns": [
-                      "ContestToChallengeMappingId"
+                      "ChallangeId"
                     ],
                     "namespaceId": "public",
                     "tableName": "Submission"
@@ -877,7 +1149,7 @@
                       "id"
                     ],
                     "namespaceId": "public",
-                    "tableName": "ContestToChallengeMapping"
+                    "tableName": "Challange"
                   }
                 },
                 {
@@ -903,10 +1175,10 @@
               "indexes": [
                 {
                   "columns": [
-                    "ContestToChallengeMappingId"
+                    "ChallangeId"
                   ],
-                  "name": "Submission_ContestToChallengeMappingId_idx_9fd7ddaa",
-                  "prefix": "Submission_ContestToChallengeMappingId_idx",
+                  "name": "Submission_ChallangeId_idx_9e86281d",
+                  "prefix": "Submission_ChallangeId_idx",
                   "unique": false
                 },
                 {
@@ -940,11 +1212,6 @@
                   "nullable": false
                 },
                 "id": {
-                  "codecId": "pg/text@1",
-                  "dataType": "pg/text",
-                  "nullable": false
-                },
-                "password": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
                   "nullable": false
@@ -991,10 +1258,10 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "96a9e69a71ead2df732bc40ed52aecb030b9a97db48c7255a20da17c0e166805"
+    "storageHash": "bf16f6eb3bc321b563f00f492f2dbc2ef58f9c611cdcb483539229f6fc2c0055"
   },
   "execution": {
-    "executionHash": "d515db1f040a77002eee0066acdd43700c2dfb72e30b12e875b6c28faebbbf43",
+    "executionHash": "e23f9ad99b8ad90502b7ed1e29200a3136fb804a5ae1cd64460a04bcca5f48aa",
     "mutations": {
       "defaults": [
         {
@@ -1015,6 +1282,17 @@
           },
           "ref": {
             "entry": "Contest",
+            "field": "id",
+            "namespace": "public"
+          }
+        },
+        {
+          "onCreate": {
+            "id": "uuidv4",
+            "kind": "generator"
+          },
+          "ref": {
+            "entry": "ContestSubmission",
             "field": "id",
             "namespace": "public"
           }

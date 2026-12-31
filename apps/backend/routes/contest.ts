@@ -1,5 +1,5 @@
 import { Router } from "express";
-
+import {db} from "db/client"
 const contestRouter = Router();
 
 contestRouter.get("/active",(req,res)=>{
@@ -19,11 +19,12 @@ contestRouter.get("/:contestId",(req,res)=>{
 
 contestRouter.get("/:contestId/challengedId",(req,res)=>{
     const contestId = req.params.contestId
-    
+
 })
 
 contestRouter.get("/leaderboard/:contestId",(req,res)=>{
     const contestId = req.params.contestId
+    
     
 })
 

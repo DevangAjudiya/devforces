@@ -1,0 +1,800 @@
+[
+  {
+    "id": "dropConstraint.Submission.Submission_ContestToChallengeMappingId_fkey",
+    "label": "Drop constraint \"Submission_ContestToChallengeMappingId_fkey\" on \"Submission\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "Submission_ContestToChallengeMappingId_fkey",
+        "table": "Submission"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"Submission_ContestToChallengeMappingId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Submission_ContestToChallengeMappingId_fkey",
+          "public",
+          "\"public\".\"Submission\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "constraint \"Submission_ContestToChallengeMappingId_fkey\" on \"Submission\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop constraint \"Submission_ContestToChallengeMappingId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"Submission\" DROP CONSTRAINT \"Submission_ContestToChallengeMappingId_fkey\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify constraint \"Submission_ContestToChallengeMappingId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Submission_ContestToChallengeMappingId_fkey",
+          "public",
+          "\"public\".\"Submission\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"Submission_ContestToChallengeMappingId_fkey\" on \"Submission\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "dropIndex.Submission.Submission_ContestToChallengeMappingId_idx_9fd7ddaa",
+    "label": "Drop index \"Submission_ContestToChallengeMappingId_idx_9fd7ddaa\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "Submission_ContestToChallengeMappingId_idx_9fd7ddaa",
+        "table": "Submission"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"Submission_ContestToChallengeMappingId_idx_9fd7ddaa\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Submission_ContestToChallengeMappingId_idx_9fd7ddaa\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"Submission_ContestToChallengeMappingId_idx_9fd7ddaa\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop index \"Submission_ContestToChallengeMappingId_idx_9fd7ddaa\"",
+        "sql": "DROP INDEX \"public\".\"Submission_ContestToChallengeMappingId_idx_9fd7ddaa\"",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"Submission_ContestToChallengeMappingId_idx_9fd7ddaa\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Submission_ContestToChallengeMappingId_idx_9fd7ddaa\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"Submission_ContestToChallengeMappingId_idx_9fd7ddaa\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "dropColumn.Submission.ContestToChallengeMappingId",
+    "label": "Drop column \"ContestToChallengeMappingId\" from \"Submission\"",
+    "operationClass": "destructive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "ContestToChallengeMappingId",
+        "table": "Submission"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"ContestToChallengeMappingId\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Submission",
+          "ContestToChallengeMappingId"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"ContestToChallengeMappingId\" on \"Submission\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop column \"ContestToChallengeMappingId\"",
+        "sql": "ALTER TABLE \"public\".\"Submission\" DROP COLUMN \"ContestToChallengeMappingId\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"ContestToChallengeMappingId\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Submission",
+          "ContestToChallengeMappingId"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"ContestToChallengeMappingId\" on \"Submission\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "dropColumn.User.password",
+    "label": "Drop column \"password\" from \"User\"",
+    "operationClass": "destructive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "password",
+        "table": "User"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"password\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "User",
+          "password"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"password\" on \"User\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop column \"password\"",
+        "sql": "ALTER TABLE \"public\".\"User\" DROP COLUMN \"password\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"password\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "User",
+          "password"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"password\" on \"User\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.ContestSubmission",
+    "label": "Create table \"ContestSubmission\"",
+    "summary": "Creates table \"ContestSubmission\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "ContestSubmission"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"ContestSubmission\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"ContestSubmission\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"ContestSubmission\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"ContestSubmission\"",
+        "sql": "CREATE TABLE \"public\".\"ContestSubmission\" (\n  \"ContestToChallengeMappingId\" text NOT NULL,\n  \"createAt\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"id\" text NOT NULL,\n  \"points\" int4 NOT NULL,\n  \"submission\" text NOT NULL,\n  \"userId\" text NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"ContestSubmission\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"ContestSubmission\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"ContestSubmission\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "column.Contest.endTime",
+    "label": "Add column endTime to Contest",
+    "summary": "Adds column endTime to table Contest",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "Contest"
+      }
+    },
+    "operationClass": "additive",
+    "precheck": [
+      {
+        "description": "ensure column \"endTime\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Contest",
+          "endTime"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"endTime\" on \"Contest\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"endTime\"",
+        "sql": "ALTER TABLE \"public\".\"Contest\" ADD COLUMN \"endTime\" timestamptz(3) DEFAULT ('epoch') NOT NULL"
+      },
+      {
+        "description": "drop temporary default from column \"endTime\"",
+        "sql": "ALTER TABLE \"public\".\"Contest\" ALTER COLUMN \"endTime\" DROP DEFAULT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"endTime\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Contest",
+          "endTime"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"endTime\" on \"Contest\""
+        }
+      },
+      {
+        "description": "verify column \"endTime\" is NOT NULL",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "Contest",
+          "endTime",
+          "NO"
+        ]
+      },
+      {
+        "description": "verify column \"endTime\" has no default after temporary default removal",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"column_default\" IS NOT NULL)) AS \"result\"",
+        "params": [
+          "public",
+          "Contest",
+          "endTime"
+        ]
+      },
+      {
+        "description": "verify column \"endTime\" has type \"timestamp(3) with time zone\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "Contest",
+          "endTime",
+          "timestamp(3) with time zone"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.Submission.ChallangeId",
+    "label": "Add column ChallangeId to Submission",
+    "summary": "Adds column ChallangeId to table Submission",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "ChallangeId",
+        "table": "Submission"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"ChallangeId\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Submission",
+          "ChallangeId"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"ChallangeId\" on \"Submission\""
+        }
+      },
+      {
+        "description": "ensure table \"Submission\" is empty before adding NOT NULL column without default",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"public\".\"Submission\" LIMIT 1) AS \"result\"",
+        "params": [],
+        "meta": {
+          "requiredColumn": {
+            "table": "Submission",
+            "column": "ChallangeId",
+            "reason": "newField"
+          }
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"ChallangeId\"",
+        "sql": "ALTER TABLE \"public\".\"Submission\" ADD COLUMN \"ChallangeId\" text NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"ChallangeId\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Submission",
+          "ChallangeId"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"ChallangeId\" on \"Submission\""
+        }
+      },
+      {
+        "description": "verify column \"ChallangeId\" is NOT NULL",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "Submission",
+          "ChallangeId",
+          "NO"
+        ]
+      },
+      {
+        "description": "verify column \"ChallangeId\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "Submission",
+          "ChallangeId",
+          "text"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.Submission.submission",
+    "label": "Add column submission to Submission",
+    "summary": "Adds column submission to table Submission",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "Submission"
+      }
+    },
+    "operationClass": "additive",
+    "precheck": [
+      {
+        "description": "ensure column \"submission\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Submission",
+          "submission"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"submission\" on \"Submission\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"submission\"",
+        "sql": "ALTER TABLE \"public\".\"Submission\" ADD COLUMN \"submission\" text DEFAULT ('') NOT NULL"
+      },
+      {
+        "description": "drop temporary default from column \"submission\"",
+        "sql": "ALTER TABLE \"public\".\"Submission\" ALTER COLUMN \"submission\" DROP DEFAULT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"submission\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Submission",
+          "submission"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"submission\" on \"Submission\""
+        }
+      },
+      {
+        "description": "verify column \"submission\" is NOT NULL",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "Submission",
+          "submission",
+          "NO"
+        ]
+      },
+      {
+        "description": "verify column \"submission\" has no default after temporary default removal",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"column_default\" IS NOT NULL)) AS \"result\"",
+        "params": [
+          "public",
+          "Submission",
+          "submission"
+        ]
+      },
+      {
+        "description": "verify column \"submission\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "Submission",
+          "submission",
+          "text"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.ContestSubmission.ContestSubmission_ContestToChallengeMappingId_idx_9fd7ddaa",
+    "label": "Create index \"ContestSubmission_ContestToChallengeMappingId_idx_9fd7ddaa\" on \"ContestSubmission\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "ContestSubmission_ContestToChallengeMappingId_idx_9fd7ddaa",
+        "table": "ContestSubmission"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"ContestSubmission_ContestToChallengeMappingId_idx_9fd7ddaa\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"ContestSubmission_ContestToChallengeMappingId_idx_9fd7ddaa\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"ContestSubmission_ContestToChallengeMappingId_idx_9fd7ddaa\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"ContestSubmission_ContestToChallengeMappingId_idx_9fd7ddaa\"",
+        "sql": "CREATE INDEX \"ContestSubmission_ContestToChallengeMappingId_idx_9fd7ddaa\" ON \"public\".\"ContestSubmission\" (\"ContestToChallengeMappingId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"ContestSubmission_ContestToChallengeMappingId_idx_9fd7ddaa\" exists on \"ContestSubmission\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"ContestSubmission_ContestToChallengeMappingId_idx_9fd7ddaa\"",
+          "i",
+          "I",
+          "\"public\".\"ContestSubmission\"",
+          "btree",
+          "[\"ContestToChallengeMappingId\"]",
+          "[0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.ContestSubmission.ContestSubmission_userId_idx_a489d58a",
+    "label": "Create index \"ContestSubmission_userId_idx_a489d58a\" on \"ContestSubmission\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "ContestSubmission_userId_idx_a489d58a",
+        "table": "ContestSubmission"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"ContestSubmission_userId_idx_a489d58a\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"ContestSubmission_userId_idx_a489d58a\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"ContestSubmission_userId_idx_a489d58a\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"ContestSubmission_userId_idx_a489d58a\"",
+        "sql": "CREATE INDEX \"ContestSubmission_userId_idx_a489d58a\" ON \"public\".\"ContestSubmission\" (\"userId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"ContestSubmission_userId_idx_a489d58a\" exists on \"ContestSubmission\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"ContestSubmission_userId_idx_a489d58a\"",
+          "i",
+          "I",
+          "\"public\".\"ContestSubmission\"",
+          "btree",
+          "[\"userId\"]",
+          "[0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.Submission.Submission_ChallangeId_idx_9e86281d",
+    "label": "Create index \"Submission_ChallangeId_idx_9e86281d\" on \"Submission\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "Submission_ChallangeId_idx_9e86281d",
+        "table": "Submission"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"Submission_ChallangeId_idx_9e86281d\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Submission_ChallangeId_idx_9e86281d\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"Submission_ChallangeId_idx_9e86281d\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"Submission_ChallangeId_idx_9e86281d\"",
+        "sql": "CREATE INDEX \"Submission_ChallangeId_idx_9e86281d\" ON \"public\".\"Submission\" (\"ChallangeId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"Submission_ChallangeId_idx_9e86281d\" exists on \"Submission\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"Submission_ChallangeId_idx_9e86281d\"",
+          "i",
+          "I",
+          "\"public\".\"Submission\"",
+          "btree",
+          "[\"ChallangeId\"]",
+          "[0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.ContestSubmission.ContestSubmission_ContestToChallengeMappingId_fkey",
+    "label": "Add foreign key \"ContestSubmission_ContestToChallengeMappingId_fkey\" on \"ContestSubmission\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "ContestSubmission_ContestToChallengeMappingId_fkey",
+        "table": "ContestSubmission"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"ContestSubmission_ContestToChallengeMappingId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "ContestSubmission_ContestToChallengeMappingId_fkey",
+          "public",
+          "\"public\".\"ContestSubmission\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"ContestSubmission_ContestToChallengeMappingId_fkey\" on \"ContestSubmission\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"ContestSubmission_ContestToChallengeMappingId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"ContestSubmission\"\nADD CONSTRAINT \"ContestSubmission_ContestToChallengeMappingId_fkey\"\nFOREIGN KEY (\"ContestToChallengeMappingId\")\nREFERENCES \"public\".\"ContestToChallengeMapping\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"ContestSubmission_ContestToChallengeMappingId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "ContestSubmission_ContestToChallengeMappingId_fkey",
+          "public",
+          "\"public\".\"ContestSubmission\"",
+          "f",
+          "[\"ContestToChallengeMappingId\"]",
+          "\"public\".\"ContestToChallengeMapping\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.ContestSubmission.ContestSubmission_userId_fkey",
+    "label": "Add foreign key \"ContestSubmission_userId_fkey\" on \"ContestSubmission\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "ContestSubmission_userId_fkey",
+        "table": "ContestSubmission"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"ContestSubmission_userId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "ContestSubmission_userId_fkey",
+          "public",
+          "\"public\".\"ContestSubmission\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"ContestSubmission_userId_fkey\" on \"ContestSubmission\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"ContestSubmission_userId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"ContestSubmission\"\nADD CONSTRAINT \"ContestSubmission_userId_fkey\"\nFOREIGN KEY (\"userId\")\nREFERENCES \"public\".\"User\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"ContestSubmission_userId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "ContestSubmission_userId_fkey",
+          "public",
+          "\"public\".\"ContestSubmission\"",
+          "f",
+          "[\"userId\"]",
+          "\"public\".\"User\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.Submission.Submission_ChallangeId_fkey",
+    "label": "Add foreign key \"Submission_ChallangeId_fkey\" on \"Submission\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "Submission_ChallangeId_fkey",
+        "table": "Submission"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"Submission_ChallangeId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Submission_ChallangeId_fkey",
+          "public",
+          "\"public\".\"Submission\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"Submission_ChallangeId_fkey\" on \"Submission\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"Submission_ChallangeId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"Submission\"\nADD CONSTRAINT \"Submission_ChallangeId_fkey\"\nFOREIGN KEY (\"ChallangeId\")\nREFERENCES \"public\".\"Challange\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"Submission_ChallangeId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "Submission_ChallangeId_fkey",
+          "public",
+          "\"public\".\"Submission\"",
+          "f",
+          "[\"ChallangeId\"]",
+          "\"public\".\"Challange\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  }
+]

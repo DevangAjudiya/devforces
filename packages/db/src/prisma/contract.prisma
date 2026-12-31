@@ -8,10 +8,10 @@ capabilities {
 model User {
   id  String  @id   @onCreate(uuid())
   email String  @unique
-  password String
   role Role
   Leaderboard Leaderboard[]
   Submission Submission[]
+  ContestSubmission ContestSubmission[]
 }
 enum Role {
   User
@@ -22,6 +22,7 @@ model Contest{
   id  String  @id   @onCreate(uuid())
   title String
   startTime DateTime
+  endTime DateTime
   ContestToChallengeMapping  ContestToChallengeMapping[]
   Leaderboard Leaderboard[]
 }
@@ -31,7 +32,7 @@ model ContestToChallengeMapping{
   ContestId String
   ChallangeId String
   index Int
-  Submission Submission[]
+  ContestSubmission ContestSubmission[]
   Contest Contest @relation(fields: [ContestId], references: [id])
   Challange Challange @relation(fields: [ChallangeId],references:[id])
   @@unique([ContestId,ChallangeId])
@@ -43,20 +44,36 @@ model Challange {
   title String
   notionDocId String
   maxPoints Int
+  Submission Submission[]
   ContestToChallengeMapping ContestToChallengeMapping[]
 }
 
 
 
-model Submission {
+model ContestSubmission {
   id  String  @id   @onCreate(uuid())
+  submission String
   ContestToChallengeMappingId String
   points Int
   userId String
   User   User @relation(fields: [userId], references: [id])
-  ContestToChallengeMapping ContestToChallengeMapping
-  @relation(fields: [ContestToChallengeMappingId], references: [id])
+  ContestToChallengeMapping ContestToChallengeMapping @relation(fields: [ContestToChallengeMappingId], references: [id])
   createAt DateTime @default(now())
+  @@index([userId])
+  @@index([ContestToChallengeMappingId])
+}
+
+model Submission {
+  id  String  @id   @onCreate(uuid())
+  submission String
+  ChallangeId String
+  Challange Challange @relation(fields: [ChallangeId], references: [id])
+  points Int
+  userId String
+  User   User @relation(fields: [userId], references: [id])
+  createAt DateTime @default(now())
+  @@index([userId])
+  @@index([ChallangeId])
 }
 
 model Leaderboard {

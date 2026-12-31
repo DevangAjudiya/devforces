@@ -18,9 +18,9 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'96a9e69a71ead2df732bc40ed52aecb030b9a97db48c7255a20da17c0e166805'>;
+  StorageHashBase<'bf16f6eb3bc321b563f00f492f2dbc2ef58f9c611cdcb483539229f6fc2c0055'>;
 export type ExecutionHash =
-  ExecutionHashBase<'d515db1f040a77002eee0066acdd43700c2dfb72e30b12e875b6c28faebbbf43'>;
+  ExecutionHashBase<'e23f9ad99b8ad90502b7ed1e29200a3136fb804a5ae1cd64460a04bcca5f48aa'>;
 export type ProfileHash =
   ProfileHashBase<'920532fde7341fbe4f5288c999ab3fa01252b7c83634ff4234ad3e8c751e2cc7'>;
 
@@ -344,15 +344,28 @@ export namespace Models {
     notionDocId: FieldOutputTypes['public']['Challange']['notionDocId'];
     title: FieldOutputTypes['public']['Challange']['title'];
     ContestToChallengeMapping: public_ContestToChallengeMapping[];
-    readonly [RelationKeys]?: 'ContestToChallengeMapping';
+    Submission: public_Submission[];
+    readonly [RelationKeys]?: 'ContestToChallengeMapping' | 'Submission';
   };
   export type public_Contest = {
+    endTime: FieldOutputTypes['public']['Contest']['endTime'];
     id: FieldOutputTypes['public']['Contest']['id'];
     startTime: FieldOutputTypes['public']['Contest']['startTime'];
     title: FieldOutputTypes['public']['Contest']['title'];
     ContestToChallengeMapping: public_ContestToChallengeMapping[];
     Leaderboard: public_Leaderboard[];
     readonly [RelationKeys]?: 'ContestToChallengeMapping' | 'Leaderboard';
+  };
+  export type public_ContestSubmission = {
+    ContestToChallengeMappingId: FieldOutputTypes['public']['ContestSubmission']['ContestToChallengeMappingId'];
+    createAt: FieldOutputTypes['public']['ContestSubmission']['createAt'];
+    id: FieldOutputTypes['public']['ContestSubmission']['id'];
+    points: FieldOutputTypes['public']['ContestSubmission']['points'];
+    submission: FieldOutputTypes['public']['ContestSubmission']['submission'];
+    userId: FieldOutputTypes['public']['ContestSubmission']['userId'];
+    ContestToChallengeMapping: public_ContestToChallengeMapping;
+    User: public_User;
+    readonly [RelationKeys]?: 'ContestToChallengeMapping' | 'User';
   };
   export type public_ContestToChallengeMapping = {
     ChallangeId: FieldOutputTypes['public']['ContestToChallengeMapping']['ChallangeId'];
@@ -361,8 +374,8 @@ export namespace Models {
     index: FieldOutputTypes['public']['ContestToChallengeMapping']['index'];
     Challange: public_Challange;
     Contest: public_Contest;
-    Submission: public_Submission[];
-    readonly [RelationKeys]?: 'Challange' | 'Contest' | 'Submission';
+    ContestSubmission: public_ContestSubmission[];
+    readonly [RelationKeys]?: 'Challange' | 'Contest' | 'ContestSubmission';
   };
   export type public_Leaderboard = {
     ContestId: FieldOutputTypes['public']['Leaderboard']['ContestId'];
@@ -374,23 +387,24 @@ export namespace Models {
     readonly [RelationKeys]?: 'Contest' | 'user';
   };
   export type public_Submission = {
-    ContestToChallengeMappingId: FieldOutputTypes['public']['Submission']['ContestToChallengeMappingId'];
+    ChallangeId: FieldOutputTypes['public']['Submission']['ChallangeId'];
     createAt: FieldOutputTypes['public']['Submission']['createAt'];
     id: FieldOutputTypes['public']['Submission']['id'];
     points: FieldOutputTypes['public']['Submission']['points'];
+    submission: FieldOutputTypes['public']['Submission']['submission'];
     userId: FieldOutputTypes['public']['Submission']['userId'];
-    ContestToChallengeMapping: public_ContestToChallengeMapping;
+    Challange: public_Challange;
     User: public_User;
-    readonly [RelationKeys]?: 'ContestToChallengeMapping' | 'User';
+    readonly [RelationKeys]?: 'Challange' | 'User';
   };
   export type public_User = {
     email: FieldOutputTypes['public']['User']['email'];
     id: FieldOutputTypes['public']['User']['id'];
-    password: FieldOutputTypes['public']['User']['password'];
     role: FieldOutputTypes['public']['User']['role'];
+    ContestSubmission: public_ContestSubmission[];
     Leaderboard: public_Leaderboard[];
     Submission: public_Submission[];
-    readonly [RelationKeys]?: 'Leaderboard' | 'Submission';
+    readonly [RelationKeys]?: 'ContestSubmission' | 'Leaderboard' | 'Submission';
   };
 }
 
@@ -398,6 +412,7 @@ export declare const models: {
   public: {
     Challange: Models.public_Challange;
     Contest: Models.public_Contest;
+    ContestSubmission: Models.public_ContestSubmission;
     ContestToChallengeMapping: Models.public_ContestToChallengeMapping;
     Leaderboard: Models.public_Leaderboard;
     Submission: Models.public_Submission;
@@ -457,6 +472,13 @@ type ContractBase = Omit<
             };
             readonly Contest: {
               columns: {
+                readonly endTime: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
                 readonly id: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
@@ -481,6 +503,90 @@ type ContractBase = Omit<
               uniques: readonly [];
               indexes: readonly [];
               foreignKeys: readonly [];
+            };
+            readonly ContestSubmission: {
+              columns: {
+                readonly ContestToChallengeMappingId: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly createAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly points: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly submission: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly userId: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [];
+              indexes: readonly [
+                {
+                  readonly name: 'ContestSubmission_ContestToChallengeMappingId_idx_9fd7ddaa';
+                  readonly prefix: 'ContestSubmission_ContestToChallengeMappingId_idx';
+                  readonly columns: readonly ['ContestToChallengeMappingId'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'ContestSubmission_userId_idx_a489d58a';
+                  readonly prefix: 'ContestSubmission_userId_idx';
+                  readonly columns: readonly ['userId'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'ContestSubmission';
+                    readonly columns: readonly ['ContestToChallengeMappingId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'ContestToChallengeMapping';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'ContestSubmission';
+                    readonly columns: readonly ['userId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'User';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
             };
             readonly ContestToChallengeMapping: {
               columns: {
@@ -627,7 +733,7 @@ type ContractBase = Omit<
             };
             readonly Submission: {
               columns: {
-                readonly ContestToChallengeMappingId: {
+                readonly ChallangeId: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
                   readonly nullable: false;
@@ -653,6 +759,12 @@ type ContractBase = Omit<
                   readonly nullable: false;
                   readonly many: false;
                 };
+                readonly submission: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
                 readonly userId: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
@@ -664,9 +776,9 @@ type ContractBase = Omit<
               uniques: readonly [];
               indexes: readonly [
                 {
-                  readonly name: 'Submission_ContestToChallengeMappingId_idx_9fd7ddaa';
-                  readonly prefix: 'Submission_ContestToChallengeMappingId_idx';
-                  readonly columns: readonly ['ContestToChallengeMappingId'];
+                  readonly name: 'Submission_ChallangeId_idx_9e86281d';
+                  readonly prefix: 'Submission_ChallangeId_idx';
+                  readonly columns: readonly ['ChallangeId'];
                   readonly unique: false;
                 },
                 {
@@ -681,11 +793,11 @@ type ContractBase = Omit<
                   readonly source: {
                     readonly namespaceId: 'public' & NamespaceId;
                     readonly tableName: 'Submission';
-                    readonly columns: readonly ['ContestToChallengeMappingId'];
+                    readonly columns: readonly ['ChallangeId'];
                   };
                   readonly target: {
                     readonly namespaceId: 'public' & NamespaceId;
-                    readonly tableName: 'ContestToChallengeMapping';
+                    readonly tableName: 'Challange';
                     readonly columns: readonly ['id'];
                   };
                 },
@@ -712,12 +824,6 @@ type ContractBase = Omit<
                   readonly many: false;
                 };
                 readonly id: {
-                  readonly dataType: 'pg/text';
-                  readonly codecId: 'pg/text@1';
-                  readonly nullable: false;
-                  readonly many: false;
-                };
-                readonly password: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
                   readonly nullable: false;
@@ -754,6 +860,10 @@ type ContractBase = Omit<
   readonly roots: {
     readonly Challange: { readonly namespace: 'public' & NamespaceId; readonly model: 'Challange' };
     readonly Contest: { readonly namespace: 'public' & NamespaceId; readonly model: 'Contest' };
+    readonly ContestSubmission: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'ContestSubmission';
+    };
     readonly ContestToChallengeMapping: {
       readonly namespace: 'public' & NamespaceId;
       readonly model: 'ContestToChallengeMapping';
@@ -803,6 +913,17 @@ type ContractBase = Omit<
                   readonly targetFields: readonly ['ChallangeId'];
                 };
               };
+              readonly Submission: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Submission';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['ChallangeId'];
+                };
+              };
             };
             readonly storage: {
               readonly table: 'Challange';
@@ -817,6 +938,14 @@ type ContractBase = Omit<
           };
           readonly Contest: {
             readonly fields: {
+              readonly endTime: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
               readonly id: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
@@ -862,9 +991,79 @@ type ContractBase = Omit<
               readonly table: 'Contest';
               readonly namespaceId: 'public';
               readonly fields: {
+                readonly endTime: { readonly column: 'endTime' };
                 readonly id: { readonly column: 'id' };
                 readonly startTime: { readonly column: 'startTime' };
                 readonly title: { readonly column: 'title' };
+              };
+            };
+          };
+          readonly ContestSubmission: {
+            readonly fields: {
+              readonly ContestToChallengeMappingId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly createAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly points: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly submission: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly userId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+            };
+            readonly relations: {
+              readonly ContestToChallengeMapping: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'ContestToChallengeMapping';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['ContestToChallengeMappingId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+              readonly User: {
+                readonly to: { readonly namespace: 'public' & NamespaceId; readonly model: 'User' };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['userId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'ContestSubmission';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly ContestToChallengeMappingId: {
+                  readonly column: 'ContestToChallengeMappingId';
+                };
+                readonly createAt: { readonly column: 'createAt' };
+                readonly id: { readonly column: 'id' };
+                readonly points: { readonly column: 'points' };
+                readonly submission: { readonly column: 'submission' };
+                readonly userId: { readonly column: 'userId' };
               };
             };
           };
@@ -912,10 +1111,10 @@ type ContractBase = Omit<
                   readonly targetFields: readonly ['id'];
                 };
               };
-              readonly Submission: {
+              readonly ContestSubmission: {
                 readonly to: {
                   readonly namespace: 'public' & NamespaceId;
-                  readonly model: 'Submission';
+                  readonly model: 'ContestSubmission';
                 };
                 readonly cardinality: '1:N';
                 readonly on: {
@@ -990,7 +1189,7 @@ type ContractBase = Omit<
           };
           readonly Submission: {
             readonly fields: {
-              readonly ContestToChallengeMappingId: {
+              readonly ChallangeId: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
@@ -1010,21 +1209,25 @@ type ContractBase = Omit<
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
               };
+              readonly submission: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
               readonly userId: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
             };
             readonly relations: {
-              readonly ContestToChallengeMapping: {
+              readonly Challange: {
                 readonly to: {
                   readonly namespace: 'public' & NamespaceId;
-                  readonly model: 'ContestToChallengeMapping';
+                  readonly model: 'Challange';
                 };
                 readonly cardinality: 'N:1';
                 readonly nullable: false;
                 readonly on: {
-                  readonly localFields: readonly ['ContestToChallengeMappingId'];
+                  readonly localFields: readonly ['ChallangeId'];
                   readonly targetFields: readonly ['id'];
                 };
               };
@@ -1042,12 +1245,11 @@ type ContractBase = Omit<
               readonly table: 'Submission';
               readonly namespaceId: 'public';
               readonly fields: {
-                readonly ContestToChallengeMappingId: {
-                  readonly column: 'ContestToChallengeMappingId';
-                };
+                readonly ChallangeId: { readonly column: 'ChallangeId' };
                 readonly createAt: { readonly column: 'createAt' };
                 readonly id: { readonly column: 'id' };
                 readonly points: { readonly column: 'points' };
+                readonly submission: { readonly column: 'submission' };
                 readonly userId: { readonly column: 'userId' };
               };
             };
@@ -1062,16 +1264,23 @@ type ContractBase = Omit<
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
-              readonly password: {
-                readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
-              };
               readonly role: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
             };
             readonly relations: {
+              readonly ContestSubmission: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'ContestSubmission';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['userId'];
+                };
+              };
               readonly Leaderboard: {
                 readonly to: {
                   readonly namespace: 'public' & NamespaceId;
@@ -1101,7 +1310,6 @@ type ContractBase = Omit<
               readonly fields: {
                 readonly email: { readonly column: 'email' };
                 readonly id: { readonly column: 'id' };
-                readonly password: { readonly column: 'password' };
                 readonly role: { readonly column: 'role' };
               };
             };
@@ -1167,6 +1375,14 @@ type ContractBase = Omit<
           readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
           readonly ref: {
             readonly entry: 'Contest';
+            readonly field: 'id';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'ContestSubmission';
             readonly field: 'id';
             readonly namespace: 'public';
           };
